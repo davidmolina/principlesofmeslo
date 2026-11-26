@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Geist } from 'next/font/google';
 import MesloChatWidget from '@/components/MesloChatWidget';
 import GlobalHeader from '@/components/GlobalHeader';
+import { masterTakeoffEnabled } from '@/lib/master-takeoff-availability';
 import { siteNavigation } from '@/lib/site-navigation';
 import './globals.css';
 
@@ -54,7 +55,7 @@ const footerGroups = [
     items: [
       ...siteNavigation,
       { href: '/#audiobook', label: 'Audiobook' },
-      { href: '/master-takeoff', label: 'Master Takeoff' },
+      ...(masterTakeoffEnabled ? [{ href: '/master-takeoff', label: 'Master Takeoff' }] : []),
       { href: '/institutions#program-uses', label: 'Workshops' },
     ],
   },

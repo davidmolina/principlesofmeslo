@@ -15,10 +15,10 @@ export default function GlobalHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0f2432]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 max-[374px]:gap-2 max-[374px]:px-4 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-xl border border-[#64c4ff]/25 bg-[#64c4ff]/10 px-3 py-2 text-[#e9f0f5] transition hover:bg-[#64c4ff]/20"
+          className="flex items-center gap-3 rounded-xl border border-[#64c4ff]/25 bg-[#64c4ff]/10 px-3 py-2 text-[#e9f0f5] transition hover:bg-[#64c4ff]/20 max-[374px]:gap-2 max-[374px]:px-2"
         >
           <span className="rounded-lg border border-[#64c4ff]/25 bg-[#64c4ff]/10 p-1.5">
             <svg

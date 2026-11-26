@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import LandingHeader from '@/components/LandingHeader';
+import SectionLabel from '@/components/SectionLabel';
 
 export default function MesloHomepagePrototype() {
   const amazonUrl =
@@ -19,6 +20,13 @@ export default function MesloHomepagePrototype() {
 
   return (
     <div className="bg-[#0f2432] text-neutral-100">
+      <Link
+        href="/black-friday"
+        className="block bg-[#b7d63d] px-4 py-2.5 text-center text-sm font-semibold leading-5 text-[#0f2432] transition hover:bg-[#caea4f] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#0f2432] sm:px-6"
+      >
+        BLACK FRIDAY EXCLUSIVE — Buy One Signed Copy, Get Another FREE. $40 Shipped. One Day
+        Only. <span className="whitespace-nowrap underline underline-offset-2">Shop Now →</span>
+      </Link>
       <LandingHeader />
 
       <main>
@@ -137,7 +145,7 @@ export default function MesloHomepagePrototype() {
                   <div className="signed-book__content">
                     <div>
                       <span className="signed-book__eyebrow">DIRECT FROM THE AUTHOR</span>
-                      <h3 id="signed-book-title">Give a signed copy.</h3>
+                      <h3 id="signed-book-title" className="scroll-mt-32">Give a signed copy.</h3>
                       <strong className="signed-book__price">$40 shipped</strong>
                       <p>
                         A personally signed paperback for the entrepreneur, contractor, or business
@@ -158,23 +166,18 @@ export default function MesloHomepagePrototype() {
             </div>
 
             <section aria-labelledby="preface-heading" className="relative z-10 mx-auto mt-2 w-full max-w-xl text-center md:col-span-2">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#b7d63d]">
-                Free Audio Preview
-              </p>
+              <SectionLabel>Free Audio Preview</SectionLabel>
               <h2 id="preface-heading" className="scroll-mt-32 text-2xl font-bold text-white">
-                Listen to the Preface
+                Listen Before You Buy
               </h2>
               <p className="mt-3 text-base leading-7 text-[#d2dce4]">
-                Discover the story that inspired <em>The Principles of MESLO</em>, narrated by
-                author David Molina.
-              </p>
-              <p className="mt-3 mb-3 text-sm text-[#a9bfd1]">
-                6-minute preview · No signup required
+                Discover the principles behind profitable pricing and sustainable business
+                ownership, narrated by the author.
               </p>
               <audio
                 controls
                 preload="metadata"
-                className="w-full"
+                className="mt-4 w-full"
                 aria-label="The Principles of MESLO audiobook preface"
               >
                 <source src={prefaceAudioUrl} type="audio/mpeg" />
@@ -197,6 +200,37 @@ export default function MesloHomepagePrototype() {
             </div>
           </div>
         </section>
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-2 lg:px-8">
+          <section aria-labelledby="beyond-estimate-heading" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+            <SectionLabel>Beyond the Estimate</SectionLabel>
+            <h2 id="beyond-estimate-heading" className="text-2xl font-bold text-white">
+              You Know Your Trade. Do You Know Your Numbers?
+            </h2>
+            <p className="mt-3 leading-7 text-[#d2dce4]">
+              Mastering your craft is one thing. Building a profitable, sustainable business is
+              another. Discover how estimating, pricing strategy, financial literacy, and
+              operational systems work together.
+            </p>
+            <Link href="/book" className="mt-4 inline-block text-sm font-semibold text-[#b7d63d] underline-offset-4 hover:underline">
+              Explore the Book →
+            </Link>
+          </section>
+
+          <section aria-labelledby="experience-heading" className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+            <SectionLabel>Built from Experience</SectionLabel>
+            <h2 id="experience-heading" className="text-2xl font-bold text-white">
+              Practical Knowledge. Real-World Application.
+            </h2>
+            <p className="mt-3 leading-7 text-[#d2dce4]">
+              Written by an entrepreneur, former U.S. Army Captain, and federal government
+              contractor. Business principles developed through years of ownership, leadership,
+              and lessons learned in the field.
+            </p>
+            <a href="https://davidcmolina.com/about/" className="mt-4 inline-block text-sm font-semibold text-[#b7d63d] underline-offset-4 hover:underline">
+              Meet the Author →
+            </a>
+          </section>
+        </div>
       </main>
     </div>
   );
