@@ -1,11 +1,11 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { bookPreviewExcerpt, bookPreviewSections } from '@/lib/book-preview';
 
 const COLLECTIONS = [
   'knowledge',
   'smallbiz',
   'framework',
-  'book',
   'meslo',
   'glossary',
   'articles',
@@ -21,7 +21,7 @@ const COLLECTIONS = [
 ] as const;
 const SUPPORTED_LOCALES = ['en', 'es'] as const;
 
-type MesloCollection = (typeof COLLECTIONS)[number];
+type MesloCollection = (typeof COLLECTIONS)[number] | 'book';
 export type MesloLocale = (typeof SUPPORTED_LOCALES)[number];
 
 export type MesloDoc = {
@@ -138,11 +138,29 @@ export async function loadLocalizedContent(
   return readCollection(collection);
 }
 
+function getBookPreviewDocs(): MesloDoc[] {
+  const chapters = bookPreviewSections.flatMap((section) =>
+    section.chapters.flatMap(({ slug, title, summary }) =>
+      summary ? [{ id: `book/${section.slug}/${slug}`, title, tags: ['book'], content: summary }] : [],
+    ),
+  );
+
+  return [
+    ...chapters,
+    {
+      id: 'book/excerpt',
+      title: 'Book Excerpt',
+      tags: ['book', 'excerpt'],
+      content: bookPreviewExcerpt.join('\n\n'),
+    },
+  ];
+}
+
 export async function getMesloDocs(): Promise<MesloDoc[]> {
   if (cache) return cache;
 
   const nested = await Promise.all(COLLECTIONS.map((collection) => loadContent(collection)));
-  cache = nested.flat();
+  cache = [...nested.flat(), ...getBookPreviewDocs()];
   return cache;
 }
 
@@ -151,7 +169,7 @@ export async function getMesloDocsForLocale(locale: MesloLocale): Promise<MesloD
   if (cached) return cached;
 
   const nested = await Promise.all(COLLECTIONS.map((collection) => loadLocalizedContent(collection, locale)));
-  const docs = nested.flat();
+  const docs = [...nested.flat(), ...getBookPreviewDocs()];
   localeCache.set(locale, docs);
   return docs;
 }

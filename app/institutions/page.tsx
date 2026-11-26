@@ -83,7 +83,9 @@ export default function InstitutionsPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-white">How Programs Can Use MESLO</h2>
+            <h2 id="program-uses" className="scroll-mt-32 text-2xl font-semibold text-white">
+              How Programs Can Use MESLO
+            </h2>
             <div className="mt-5 grid gap-3">
               {adoptionUses.map((item) => (
                 <div key={item} className="rounded-lg border border-white/10 bg-white/[0.04] p-4">

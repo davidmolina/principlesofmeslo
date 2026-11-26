@@ -274,9 +274,7 @@ export async function POST(req: Request) {
     .map(
       (doc) =>
         `
-ID: ${doc.id}
 Title: ${doc.title}
-Tags: ${doc.tags.join(', ') || 'none'}
 
 ${stripMarkdownHeadings(stripPromptSection(doc.content))}
 `.trim(),
@@ -306,6 +304,7 @@ Rules:
 - When relevant to construction estimating, identify whether the issue is primarily Material, Equipment, Subcontractors, Labor, Other Costs, Insurance/Bond, Overhead, Profit, or Taxes.
 - If asked about consulting, explain briefly and practically based on the provided material.
 - Do not display source labels, bracketed citations, or raw IDs in the final response.
+- For requests to read or reproduce complete chapters, point readers to /book for the public preview.
 - If the source material comes from the book collection, you may cite the chapter title naturally at the end using a short phrase like "Related chapter: Materials" or "Related chapter: Operations and Permanent Delegation".
 - If the user asks about the MESLO Starter Toolkit, MESLO Toolkit, Bid Log Template, Master Takeoff Worksheet, Operations Handbook Template, or Business Plan Template, include this exact link in the response: /resources/starter-toolkit
 - When you include the toolkit link, present it as the source copy location for the templates.

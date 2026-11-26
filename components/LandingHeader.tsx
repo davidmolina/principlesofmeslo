@@ -2,18 +2,15 @@
 
 import Link from 'next/link';
 import HeaderRightControls from '@/components/HeaderRightControls';
+import { siteNavigation } from '@/lib/site-navigation';
 
 export default function LandingHeader() {
   const instagramUrl = 'https://www.instagram.com/principlesofmeslo';
-  const launchNavItems = [
-    { href: '/what-is-meslo', label: 'What is MESLO' },
-    { href: '#preface-heading', label: 'Free Audio Preview' },
-  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0f2432]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <Link href="/" className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 max-[374px]:px-4 lg:px-8">
+        <Link href="/" className="flex items-center gap-3 max-[374px]:gap-2">
           <div className="rounded-xl border border-[#64c4ff]/25 bg-[#64c4ff]/10 p-2">
             <svg
               width="20"
@@ -42,29 +39,20 @@ export default function LandingHeader() {
               />
             </svg>
           </div>
-          <p className="text-base font-medium tracking-[0.04em] text-[#e9f0f5] [font-family:'Iowan_Old_Style','Palatino_Linotype','Book_Antiqua',Palatino,Georgia,serif]">
+          <p className="text-base font-medium tracking-[0.04em] text-[#e9f0f5] [font-family:'Iowan_Old_Style','Palatino_Linotype','Book_Antiqua',Palatino,Georgia,serif] max-[374px]:text-sm">
             Principles of MESLO
           </p>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm text-neutral-300 md:flex">
-          {launchNavItems.map((item) =>
-            item.href.startsWith('#') ? (
-              <a key={item.label} href={item.href} className="transition hover:text-white">
-                {item.label}
-              </a>
-            ) : (
-              <Link key={item.label} href={item.href} className="transition hover:text-white">
-                {item.label}
-              </Link>
-            ),
-          )}
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 text-sm text-neutral-300 md:flex lg:gap-7">
+          {siteNavigation.map(({ href, label }) => (
+            <Link key={href} href={href} className="transition hover:text-white">
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        <HeaderRightControls
-          instagramUrl={instagramUrl}
-          navItems={launchNavItems}
-        />
+        <HeaderRightControls instagramUrl={instagramUrl} />
       </div>
     </header>
   );

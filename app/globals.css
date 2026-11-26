@@ -9,9 +9,8 @@ body {
 }
 
 .signed-book {
-  max-width: 1000px;
-  margin: 32px auto;
-  padding: 28px 36px;
+  margin-top: 12px;
+  padding: 16px;
   background: #192d3c;
   border: 1px solid rgba(190, 217, 48, 0.28);
   border-radius: 16px;
@@ -22,7 +21,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 16px;
 }
 
 .signed-book__eyebrow {
@@ -32,7 +31,7 @@ body {
   letter-spacing: 1.4px;
 }
 
-.signed-book h2 {
+.signed-book h3 {
   margin: 8px 0;
   font-size: clamp(22px, 2.5vw, 28px);
   line-height: 1.2;
@@ -46,22 +45,16 @@ body {
   line-height: 1.6;
 }
 
-.signed-book__action {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  flex-shrink: 0;
-}
-
-.signed-book__action strong {
+.signed-book__price {
+  display: block;
+  margin-bottom: 8px;
   color: #c2db35;
   font-size: 22px;
-  white-space: nowrap;
 }
 
 .signed-book__button {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -86,23 +79,20 @@ body {
   outline-offset: 3px;
 }
 
-@media (max-width: 700px) {
-  .signed-book {
-    padding: 24px;
-    margin: 24px 16px;
-  }
-
+@media (max-width: 1023px) {
   .signed-book__content {
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 639px) {
+  .signed-book__price {
+    font-size: 16px;
   }
 
-  .signed-book__action {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    flex-wrap: wrap;
+  .signed-book__button {
+    padding-inline: 12px;
   }
 }

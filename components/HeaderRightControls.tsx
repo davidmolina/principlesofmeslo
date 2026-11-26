@@ -2,20 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-
-type NavItem = { href: string; label: string };
-
-const additionalMenuItems: NavItem[] = [
-  { href: '/meslo-for-contractors', label: 'MESLO for Contractors' },
-  { href: '/meslo-for-retail', label: 'MESLO for Retail' },
-  { href: '/meslo-for-accountants', label: 'MESLO for Accountants' },
-  { href: '/library', label: 'Library Card' },
-  { href: '/institutions', label: 'Institutional Adoption' },
-];
-
-function isExternalUrl(href: string) {
-  return href.startsWith('http://') || href.startsWith('https://');
-}
+import { siteNavigation } from '@/lib/site-navigation';
 
 function getSiteUrlFallback() {
   const env = process.env.NEXT_PUBLIC_SITE_URL;
@@ -61,22 +48,14 @@ function IconButton({
 
 export default function HeaderRightControls({
   instagramUrl,
-  navItems,
 }: {
   instagramUrl: string;
-  navItems?: NavItem[];
 }) {
   const scrolled = useScrolled(18);
   const [followOpen, setFollowOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const followRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
-  const menuItems = [
-    ...(navItems ?? []).filter(
-      (item) => !additionalMenuItems.some((additional) => additional.href === item.href),
-    ),
-    ...additionalMenuItems,
-  ];
 
   const siteUrl = getSiteUrlFallback();
   const shareText = 'The Principles of MESLO';
@@ -205,69 +184,45 @@ export default function HeaderRightControls({
           ) : null}
         </div>
 
-        {menuItems.length ? (
-          <div ref={menuRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-expanded={menuOpen}
-              aria-label="Open menu"
-              className="rounded-xl border border-white/15 bg-white/5 p-2 text-neutral-100 transition hover:bg-white/10"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
+        <div ref={menuRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-label="Open menu"
+            className="rounded-xl border border-white/15 bg-white/5 p-2 text-neutral-100 transition hover:bg-white/10"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
 
-            {menuOpen ? (
-              <div className="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0f2432] shadow-2xl">
-                <div className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
-                  Menu
-                </div>
-                <div className="border-t border-white/10">
-                  {menuItems.map((item) =>
-                    isExternalUrl(item.href) ? (
-                      <a
-                        key={`${item.label}-${item.href}`}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block px-4 py-3 text-sm text-neutral-200 hover:bg-white/5"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {item.label}
-                      </a>
-                    ) : item.href.startsWith('#') ? (
-                      <a
-                        key={`${item.label}-${item.href}`}
-                        href={item.href}
-                        className="block px-4 py-3 text-sm text-neutral-200 hover:bg-white/5"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        key={`${item.label}-${item.href}`}
-                        href={item.href}
-                        className="block px-4 py-3 text-sm text-neutral-200 hover:bg-white/5"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    ),
-                  )}
-                </div>
+          {menuOpen ? (
+            <div className="absolute right-0 mt-2 w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0f2432] shadow-2xl">
+              <div className="px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                Menu
               </div>
-            ) : null}
-          </div>
-        ) : null}
+              <nav aria-label="Menu" className="border-t border-white/10">
+                {siteNavigation.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="block px-4 py-3 text-sm text-neutral-200 hover:bg-white/5"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          ) : null}
+        </div>
       </div>
     </div>
   );

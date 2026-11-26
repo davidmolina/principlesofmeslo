@@ -14,6 +14,8 @@ export default function MesloHomepagePrototype() {
     'https://davidmolina.s3.us-west-2.amazonaws.com/005+-+Preface+-+The+Principles+of+MESLO.mp3';
   const barnesNobleHardcoverUrl =
     'https://www.barnesandnoble.com/w/the-principles-of-meslo-david-molina/1151585871?ean=9798900711706';
+  const walmartHardcoverUrl =
+    'https://www.walmart.com/ip/Meslo-The-Principles-of-MESLO-The-Art-Science-of-an-Estimate-Book-1-Hardcover-9798900711706/21086372550?classType=REGULAR&athbdg=L2005&from=/search';
 
   return (
     <div className="bg-[#0f2432] text-neutral-100">
@@ -22,54 +24,165 @@ export default function MesloHomepagePrototype() {
       <main>
         <section className="relative min-h-[calc(100svh-73px)] overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(183,214,61,0.2),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(100,196,255,0.15),transparent_30%)]" />
-          <div className="mx-auto grid min-h-[calc(100svh-73px)] max-w-7xl gap-8 px-6 py-8 md:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.9fr)] md:items-center md:py-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(380px,1fr)] lg:gap-12 lg:px-8 xl:gap-14">
+          <div className="mx-auto grid min-h-[calc(100svh-73px)] max-w-7xl gap-8 px-4 py-6 max-[374px]:py-4 sm:px-6 sm:py-8 md:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.9fr)] md:items-center md:py-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(380px,1fr)] lg:gap-12 lg:px-8 xl:gap-14">
             <div className="relative z-10">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] text-neutral-300">
+              <div className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.625rem] uppercase tracking-[0.12em] text-neutral-300 sm:mb-4 sm:px-3.5 sm:py-1.5 sm:text-xs sm:tracking-[0.18em]">
                 Product Pricing Strategy • Service Pricing Strategy
               </div>
 
-              <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-[3.35rem] xl:text-[3.75rem]">
+              <h1 className="max-w-4xl text-[2rem] font-semibold leading-[1.05] tracking-tight text-white max-[374px]:text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.35rem] xl:text-[3.75rem]">
                 Know your numbers. Price for profit.{' '}
                 <span className="text-[#b7d63d]">Build beyond yourself.</span>
               </h1>
 
-              <p className="mt-5 max-w-2xl text-lg leading-7 text-[#d6e2ea] md:text-xl">
-                The Principles of MESLO is available now.
-              </p>
-              <p className="mt-2 max-w-2xl text-base leading-6 text-[#c6d4dd] md:text-lg md:leading-7">
-                From mentorship and modern estimating to pricing strategy and back-office systems,
-                MESLO is a practical framework for knowing your number and building a business that
-                can operate beyond the owner.
+              <p className="mt-3 max-w-2xl text-sm leading-5 text-[#c6d4dd] sm:mt-4 sm:text-base sm:leading-6 md:text-lg md:leading-7">
+                From modern estimating and pricing strategy to back-office systems, MESLO is a
+                practical framework for knowing your numbers, pricing profitably, and building a
+                business that can operate beyond the owner.
               </p>
 
-              <div className="mt-8 max-w-xl">
-                <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#b7d63d]">
-                  Free Audio Preview
-                </p>
-                <h2 id="preface-heading" className="text-2xl font-bold text-white">
-                  Listen to the Preface
-                </h2>
-                <p className="mt-3 text-base leading-7 text-[#d2dce4]">
-                  Discover the story that inspired <em>The Principles of MESLO</em>, narrated by
-                  author David Molina.
-                </p>
-                <p className="mt-3 mb-3 text-sm text-[#a9bfd1]">
-                  6-minute preview · No signup required
-                </p>
-                <audio
-                  controls
-                  preload="metadata"
-                  className="w-full"
-                  aria-label="The Principles of MESLO audiobook preface"
+              <section aria-labelledby="where-to-buy-heading" className="mt-5 max-w-2xl">
+                <h2
+                  id="where-to-buy-heading"
+                  className="mb-3 scroll-mt-32 text-sm font-semibold uppercase tracking-widest text-[#b7d63d]"
                 >
-                  <source src={prefaceAudioUrl} type="audio/mpeg" />
-                  Your browser does not support audio playback.
-                </audio>
-              </div>
+                  Get the Book
+                </h2>
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
+                  <a
+                    href={amazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buy The Principles of MESLO paperback on Amazon"
+                    className="flex h-12 min-w-0 items-center justify-center rounded-lg border border-white/15 bg-white px-2.5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#ff9900]/80 hover:bg-[#fffaf0] sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <AmazonLogo />
+                  </a>
+                  <a
+                    href={kindleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buy The Principles of MESLO Kindle eBook on Amazon"
+                    className="flex h-12 min-w-0 items-center justify-center rounded-lg border border-white/15 bg-white px-2.5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#ff9900]/80 hover:bg-[#fffaf0] sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <KindleLogo />
+                  </a>
+                  <a
+                    href={barnesNobleHardcoverUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buy The Principles of MESLO at Barnes & Noble"
+                    className="flex h-12 min-w-0 items-center justify-center rounded-lg border border-white/15 bg-white px-2.5 shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#3a7567]/80 hover:bg-[#f7fbf8] sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <Image
+                      src="/images/retailers/barnes-and-noble.svg"
+                      alt="Barnes & Noble"
+                      width={260}
+                      height={22}
+                      className="h-auto w-full max-w-[220px] object-contain"
+                    />
+                  </a>
+                  <a
+                    href={walmartHardcoverUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buy The Principles of MESLO hardcover at Walmart"
+                    className="flex h-12 min-w-0 items-center justify-center rounded-lg border border-white/15 bg-white px-2.5 shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#0053e2]/80 hover:bg-[#f3f8ff] sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <Image
+                      src="/images/retailers/walmart.svg"
+                      alt=""
+                      width={201}
+                      height={36}
+                      className="h-auto w-full max-w-32 object-contain"
+                    />
+                  </a>
+                  <a
+                    id="audiobook"
+                    href={spotifyAudiobookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Listen to The Principles of MESLO on Spotify"
+                    className="flex h-12 min-w-0 scroll-mt-32 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white px-2.5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#1ed760]/80 hover:bg-[#f3fff6] sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <SpotifyLogo />
+                    <span className="text-center text-xs font-semibold sm:text-sm">Listen on Spotify</span>
+                  </a>
+                  <a
+                    href={audibleAudiobookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Listen to The Principles of MESLO audiobook"
+                    className="flex h-12 min-w-0 items-center justify-center rounded-lg border border-lime-400 bg-white px-2.5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-lime-50 sm:h-14 sm:px-4 md:h-16"
+                  >
+                    <Image
+                      src="/images/retailers/audible.svg"
+                      alt=""
+                      width={160}
+                      height={63}
+                      className="h-auto max-h-10 w-full max-w-[128px] object-contain"
+                    />
+                    <span className="sr-only">Listen on Audible, an Amazon company</span>
+                  </a>
+                </div>
+                <p className="mt-3 text-sm text-[#d6e2eb]">
+                  <Link
+                    href="/book"
+                    className="inline-block rounded-sm py-1 underline decoration-white/30 underline-offset-4 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b7d63d]"
+                  >
+                    Not sure yet? Explore what&apos;s inside the book →
+                  </Link>
+                </p>
+                <section className="signed-book" aria-labelledby="signed-book-title">
+                  <div className="signed-book__content">
+                    <div>
+                      <span className="signed-book__eyebrow">DIRECT FROM THE AUTHOR</span>
+                      <h3 id="signed-book-title">Give a signed copy.</h3>
+                      <strong className="signed-book__price">$40 shipped</strong>
+                      <p>
+                        A personally signed paperback for the entrepreneur, contractor, or business
+                        owner in your life.
+                      </p>
+                    </div>
 
+                    <Link
+                      href="/checkout"
+                      className="signed-book__button no-underline hover:no-underline focus:no-underline"
+                      aria-label="Order a signed paperback for $40 shipped"
+                    >
+                      Order Signed Copy <span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
+                </section>
+              </section>
             </div>
 
-            <div className="relative z-10 flex items-center justify-center md:min-h-[520px] lg:min-h-[620px]">
+            <section aria-labelledby="preface-heading" className="relative z-10 mx-auto mt-2 w-full max-w-xl text-center md:col-span-2">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#b7d63d]">
+                Free Audio Preview
+              </p>
+              <h2 id="preface-heading" className="scroll-mt-32 text-2xl font-bold text-white">
+                Listen to the Preface
+              </h2>
+              <p className="mt-3 text-base leading-7 text-[#d2dce4]">
+                Discover the story that inspired <em>The Principles of MESLO</em>, narrated by
+                author David Molina.
+              </p>
+              <p className="mt-3 mb-3 text-sm text-[#a9bfd1]">
+                6-minute preview · No signup required
+              </p>
+              <audio
+                controls
+                preload="metadata"
+                className="w-full"
+                aria-label="The Principles of MESLO audiobook preface"
+              >
+                <source src={prefaceAudioUrl} type="audio/mpeg" />
+                Your browser does not support audio playback.
+              </audio>
+            </section>
+
+            <div className="relative z-10 flex items-center justify-center md:col-start-2 md:row-start-1 md:min-h-[520px] lg:min-h-[620px]">
               <div className="relative flex h-full w-full items-center justify-center">
                 <div className="absolute -inset-8 rounded-[2rem] bg-[#64c4ff]/15 blur-3xl" />
                 <Image
@@ -84,147 +197,6 @@ export default function MesloHomepagePrototype() {
             </div>
           </div>
         </section>
-
-        <section
-          aria-labelledby="where-to-buy-heading"
-          className="border-b border-white/10 bg-[#0d1f2d] px-6 pt-16 pb-8 lg:pt-20 lg:pb-10"
-        >
-          <div className="mx-auto max-w-6xl">
-            <h2
-              id="where-to-buy-heading"
-              className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-[#b7d63d]"
-            >
-              Get the Book
-            </h2>
-            <section className="signed-book" aria-labelledby="signed-book-title">
-              <div className="signed-book__content">
-                <div>
-                  <span className="signed-book__eyebrow">DIRECT FROM THE AUTHOR</span>
-                  <h2 id="signed-book-title">Want a signed copy?</h2>
-                  <p>
-                    Get a personally signed paperback of <em>The Principles of MESLO</em>, shipped
-                    to your door.
-                  </p>
-                </div>
-
-                <div className="signed-book__action">
-                  <strong>$40 shipped</strong>
-                  <Link
-                    href="/checkout"
-                    className="signed-book__button no-underline hover:no-underline focus:no-underline"
-                    aria-label="Order a signed paperback for $40 shipped"
-                  >
-                    Order Signed Copy <span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
-              </div>
-            </section>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a
-                href={amazonUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Buy The Principles of MESLO paperback on Amazon"
-                className="group flex h-20 w-full max-w-[260px] items-center justify-center rounded-lg border border-white/15 bg-white px-5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#ff9900]/80 hover:bg-[#fffaf0]"
-              >
-                <AmazonLogo />
-              </a>
-              <a
-                href={kindleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Buy The Principles of MESLO Kindle eBook on Amazon"
-                className="group flex h-20 w-full max-w-[260px] items-center justify-center rounded-lg border border-white/15 bg-white px-5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#ff9900]/80 hover:bg-[#fffaf0]"
-              >
-                <KindleLogo />
-              </a>
-              <a
-                href={barnesNobleHardcoverUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Buy The Principles of MESLO at Barnes & Noble"
-                className="group flex h-20 w-full max-w-[260px] items-center justify-center rounded-lg border border-white/15 bg-white px-5 shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#3a7567]/80 hover:bg-[#f7fbf8]"
-              >
-                <Image
-                  src="/images/retailers/barnes-and-noble.svg"
-                  alt="Barnes & Noble"
-                  width={260}
-                  height={22}
-                  className="h-auto w-full max-w-[220px] object-contain"
-                />
-              </a>
-              <a
-                href={spotifyAudiobookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Listen to The Principles of MESLO on Spotify"
-                className="group flex h-20 w-full max-w-[260px] items-center justify-center gap-3 rounded-lg border border-white/15 bg-white px-5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:border-[#1ed760]/80 hover:bg-[#f3fff6]"
-              >
-                <SpotifyLogo />
-                <span className="text-sm font-semibold">Listen on Spotify</span>
-              </a>
-              <a
-                href={audibleAudiobookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Listen to The Principles of MESLO audiobook"
-                className="group flex h-20 w-full max-w-[260px] items-center justify-center rounded-lg border border-lime-400 bg-white px-5 text-[#111820] shadow-xl shadow-black/10 transition hover:-translate-y-0.5 hover:bg-lime-50"
-              >
-                <Image
-                  src="/images/retailers/audible.svg"
-                  alt=""
-                  width={160}
-                  height={63}
-                  className="h-auto w-[160px] object-contain"
-                />
-                <span className="sr-only">Listen on Audible, an Amazon company</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="framework-heading"
-          className="border-b border-white/10 bg-[#10283a] px-6 py-16 lg:px-8 lg:py-20"
-        >
-          <div className="mx-auto max-w-3xl">
-            <h2
-              id="framework-heading"
-              className="mb-8 text-sm font-semibold uppercase tracking-widest text-[#b7d63d]"
-            >
-              Explore the MESLO framework
-            </h2>
-            <div className="space-y-8">
-              <div>
-                <Link
-                  href="/library"
-                  className="inline-flex items-center gap-2 text-lg font-bold uppercase text-white transition hover:text-[#b7d63d]"
-                >
-                  Bring MESLO to your library
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-                <p className="mt-2 text-base leading-7 text-[#d2dce4]">
-                  Request The Principles of MESLO for your public library and help local readers
-                  access practical estimating and business education.
-                </p>
-              </div>
-              <div>
-                <Link
-                  href="/institutions"
-                  className="inline-flex items-center gap-2 text-lg font-bold uppercase text-white transition hover:text-[#b7d63d]"
-                >
-                  Institutional adoption
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-                <p className="mt-2 text-base leading-7 text-[#d2dce4]">
-                  Explore MESLO for curriculum, workforce training, entrepreneurship programs, or
-                  organization-wide adoption.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
     </div>
   );

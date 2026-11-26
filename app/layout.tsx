@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Geist } from 'next/font/google';
 import MesloChatWidget from '@/components/MesloChatWidget';
 import GlobalHeader from '@/components/GlobalHeader';
+import { siteNavigation } from '@/lib/site-navigation';
 import './globals.css';
 
 const geist = Geist({ subsets: ['latin'] });
@@ -47,17 +48,42 @@ export const metadata: Metadata = {
   },
 };
 
-const footerLinks = [
-  { href: '/privacy-policy', label: 'Privacy Policy' },
-  { href: '/terms-of-service', label: 'Terms of Service' },
-  { href: '/cookie-usage', label: 'Cookie Notice' },
-  { href: '/fraud-warning', label: 'Fraud Warning' },
-];
-
-const industryLinks = [
-  { href: '/meslo-for-contractors', label: 'MESLO for Contractors' },
-  { href: '/meslo-for-retail', label: 'MESLO for Retail' },
-  { href: '/meslo-for-accountants', label: 'MESLO for Accountants' },
+const footerGroups = [
+  {
+    title: 'MESLO Products',
+    items: [
+      ...siteNavigation,
+      { href: '/#audiobook', label: 'Audiobook' },
+      { href: '/master-takeoff', label: 'Master Takeoff' },
+      { href: '/institutions#program-uses', label: 'Workshops' },
+    ],
+  },
+  {
+    title: 'MESLO by Industry',
+    items: [
+      { href: '/meslo-for-contractors', label: 'Contractors' },
+      { href: '/meslo-for-retail', label: 'Retail' },
+      { href: '/meslo-for-accountants', label: 'Accountants' },
+    ],
+  },
+  {
+    title: 'Institutions & Community',
+    items: [
+      { href: '/library', label: 'Libraries' },
+      { href: '/institutions', label: 'Institutional Adoption' },
+      { href: '/speaking', label: 'Speaking Engagements' },
+    ],
+  },
+  {
+    title: 'Resources & Support',
+    items: [
+      { href: '/assistant', label: 'Product Support' },
+      { href: '/privacy-policy', label: 'Privacy Policy' },
+      { href: '/terms-of-service', label: 'Terms of Service' },
+      { href: '/cookie-usage', label: 'Cookie Notice' },
+      { href: '/fraud-warning', label: 'Fraud Warning' },
+    ],
+  },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -130,46 +156,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="border-t border-white/10 bg-[#0a1824]">
           <div className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
-            <div className="grid gap-8 sm:grid-cols-2 sm:gap-12">
-              <nav aria-label="MESLO by industry">
-                <h2 className="text-sm font-semibold tracking-wide text-[#d7e6f2]">
-                  MESLO by Industry
-                </h2>
-                <ul className="mt-3 space-y-3 text-sm text-[#a9bfd1]">
-                  {industryLinks.map((item) => (
-                    <li key={item.href}>
-                      <Link href={item.href} className="transition hover:text-white">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <nav aria-label="Resources">
-                <h2 className="text-sm font-semibold tracking-wide text-[#d7e6f2]">
-                  Resources
-                </h2>
-                <ul className="mt-3 space-y-3 text-sm text-[#a9bfd1]">
-                  {footerLinks.map((item) => (
-                    <li key={item.href}>
-                      <Link href={item.href} className="transition hover:text-white">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-10">
+              {footerGroups.map(({ title, items }) => (
+                <nav key={title} aria-label={title}>
+                  <h2 className="text-sm font-semibold tracking-wide text-[#d7e6f2]">
+                    {title}
+                  </h2>
+                  <ul className="mt-3 space-y-3 text-sm text-[#a9bfd1]">
+                    {items.map(({ href, label }) => (
+                      <li key={label}>
+                        <Link href={href} className="transition hover:text-white">
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
             </div>
             <p className="mt-8 border-t border-white/10 pt-6 text-sm leading-6 text-[#a9bfd1]">
-              © 2026 David Molina — The Principles of MESLO, a book by{' '}
-              <a
-                href="https://davidcmolina.com/"
-                className="transition hover:text-white"
-              >
-                @davidcmolina
-              </a>
-              , entrepreneur, Founder of Molinas Group, and Founder and former Executive Director of
-              Operation Code.
+              © 2026 David Molina — The Principles of MESLO.
             </p>
           </div>
         </footer>
